@@ -1,65 +1,63 @@
 # Sistema de Gestão de Biblioteca Universitária
 
-Projeto desenvolvido para o Projeto de Bloco de Back-end - TP1, utilizando Java.
+Projeto desenvolvido para o Projeto de Bloco de Back-end, com entregas das etapas TP1 e TP2, utilizando Java.
 
 ## Objetivo
 
-O projeto tem como objetivo iniciar o desenvolvimento de um Sistema de Gestão de Biblioteca Universitária, contemplando o levantamento de requisitos, a modelagem de casos de uso e a implementação inicial de um programa standalone.
+Desenvolver um sistema de biblioteca universitária, desde o levantamento de requisitos e a modelagem UML até a implementação das principais operações de cadastro, empréstimo, devolução, reserva e controle de multas.
 
 ## Tecnologias utilizadas
 
 - Java 21 (JDK 21)
 - IntelliJ IDEA Community
-- UML
-- GitHub
+- UML com PlantUML
+- Git e GitHub
 
 ## Estrutura do projeto
 
 ```text
 ProjetoBloco_BackEnd_Biblioteca/
 ├── docs/
-│   ├── Diagrama_Casos_de_Uso.png
-│   ├── Diagrama_Casos_de_Uso.puml
-│   └── Requisitos_Biblioteca.pdf
+│   ├── Diagramas UML do TP1
+│   ├── Diagramas UML do TP2
+│   ├── Requisitos_Biblioteca.pdf
+│   └── Relatorio_Rastreabilidade_TP2.txt
 ├── src/
+│   ├── Main.java
 │   ├── ProgramaBiblioteca.java
-│   └── TesteAmbiente.java
+│   ├── TesteAmbiente.java
+│   ├── modelo/
+│   ├── servico/
+│   └── excecao/
 └── .gitignore
 ```
 
-## Implementação
+## TP1
 
-O programa inicial simula a verificação de solicitações de empréstimo, considerando:
+A primeira etapa contempla o levantamento de requisitos, a identificação dos atores, o diagrama de casos de uso e a implementação inicial de um programa standalone para representar regras básicas de empréstimo.
 
-- Quantidade de empréstimos ativos do membro;
-- Disponibilidade do exemplar;
-- Condições de conservação do exemplar.
+## TP2
 
-Também foram utilizados tipos primitivos, operadores, estruturas condicionais e repetição.
+A segunda etapa amplia o sistema com implementação orientada a objetos em Java. Foram desenvolvidas classes para usuários, membros, bibliotecários, livros, exemplares, empréstimos, reservas e multas.
 
-## Como executar
+O sistema contempla herança, encapsulamento, polimorfismo, coleções e tratamento de exceções. As principais operações são centralizadas em `BibliotecaService`.
 
-Com o JDK 21 instalado, abra o terminal na pasta principal do projeto.
+Também foram elaborados diagramas de classes, sequência e comunicação para os cenários de empréstimo, devolução e reserva.
 
-**Teste do ambiente Java:**
+## Como executar o TP2
 
-```bash
-javac src/TesteAmbiente.java
-java -cp src TesteAmbiente
+Com o JDK 21 instalado, abra o terminal na pasta principal do projeto e execute:
+
+```powershell
+javac -encoding UTF-8 -d out src/modelo/*.java src/excecao/*.java src/servico/*.java src/Main.java
+java -cp out Main
 ```
 
-**Programa de biblioteca:**
+A classe `Main` executa testes demonstrativos das principais funcionalidades, incluindo empréstimo, devolução, reserva, bloqueios por regras de negócio, geração automática de multa e pagamento.
 
-```bash
-javac src/ProgramaBiblioteca.java
-java -cp src ProgramaBiblioteca
-```
+## Documentação
 
-## Escopo do TP1
-
-Nesta etapa, foram desenvolvidos o levantamento de requisitos, a identificação dos atores, o diagrama de casos de uso e um programa standalone inicial.
-
-As demais funcionalidades do sistema serão implementadas progressivamente nas próximas etapas do Projeto de Bloco.
+Os diagramas UML em formato PNG e os arquivos editáveis PlantUML (.puml), além do relatório de rastreabilidade, estão na pasta `docs/`.
 
 ## Autora
 
