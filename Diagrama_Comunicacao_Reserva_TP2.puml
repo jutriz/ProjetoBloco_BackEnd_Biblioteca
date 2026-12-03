@@ -1,0 +1,21 @@
+@startuml
+title Diagrama de Comunicacao - Solicitar Reserva
+
+object "membro:Membro" as Membro
+object "service:BibliotecaService" as Service
+object "livro:Livro" as Livro
+object "reserva:Reserva" as Reserva
+
+Membro --> Service : 1. solicitarReserva(membro, livro)
+
+Service --> Livro : 1.2 consultarDisponibilidade()
+
+Service --> Reserva : 1.3 [livro indisponivel] criar Reserva(membro, livro, dataReserva)
+
+note right of Service
+  Mensagens internas:
+  1.1 validarCadastro(membro)
+  1.4 adicionar reserva a colecao
+end note
+
+@enduml

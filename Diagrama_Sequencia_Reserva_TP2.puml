@@ -1,0 +1,37 @@
+@startuml
+title Diagrama de Sequencia - Solicitar Reserva
+
+actor Membro
+participant BibliotecaService
+participant Livro
+participant Reserva
+
+Membro -> BibliotecaService: solicitarReserva(membro, livro)
+
+activate BibliotecaService
+
+BibliotecaService -> BibliotecaService: validarCadastro(membro)
+
+alt Cadastro invalido
+    BibliotecaService --> Membro: RegraNegocioException
+else Cadastro valido
+
+    BibliotecaService -> Livro: consultarDisponibilidade()
+    Livro --> BibliotecaService: resultado da verificacao
+
+    alt Livro disponivel
+        BibliotecaService --> Membro: Reserva nao necessaria
+    else Livro indisponivel
+
+        create Reserva
+        BibliotecaService -> Reserva: Reserva(membro, livro, dataReserva)
+
+        BibliotecaService -> BibliotecaService: reservas.add(reserva)
+
+        BibliotecaService --> Membro: reserva registrada
+    end
+end
+
+deactivate BibliotecaService
+
+@enduml

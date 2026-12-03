@@ -1,0 +1,185 @@
+
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+title Sistema de Gestao de Biblioteca - TP2
+
+' USUARIOS
+
+abstract class Usuario {
+    - id: int
+    - nome: String
+    + Usuario(id: int, nome: String)
+    + getId(): int
+    + getNome(): String
+    + setNome(nome: String): void
+    {abstract} + podeGerenciarSistema(): boolean
+}
+
+class Membro {
+    - matricula: String
+    - tipo: TipoMembro
+    + Membro(id: int, nome: String, matricula: String, tipo: TipoMembro)
+    + getMatricula(): String
+    + getTipo(): TipoMembro
+    + podeGerenciarSistema(): boolean
+}
+
+class Bibliotecario {
+    + Bibliotecario(id: int, nome: String)
+    + podeGerenciarSistema(): boolean
+}
+
+' ACERVO
+
+class Livro {
+    - titulo: String
+    - autor: String
+    - isbn: String
+    - exemplares: List<Exemplar>
+    + Livro(titulo: String, autor: String, isbn: String)
+    + getTitulo(): String
+    + getAutor(): String
+    + getIsbn(): String
+    + adicionarExemplar(exemplar: Exemplar): void
+    + consultarDisponibilidade(): boolean
+}
+
+class Exemplar {
+    - codigoPatrimonio: String
+    - estadoConservacao: EstadoConservacao
+    - disponivel: boolean
+    + Exemplar(codigoPatrimonio: String, estadoConservacao: EstadoConservacao)
+    + getCodigoPatrimonio(): String
+    + getEstadoConservacao(): EstadoConservacao
+    + isDisponivel(): boolean
+    + verificarDisponibilidade(): boolean
+    + atualizarDisponibilidade(disponivel: boolean): void
+    + atualizarConservacao(estado: EstadoConservacao): void
+}
+
+class Emprestimo {
+    - membro: Membro
+    - exemplar: Exemplar
+    - dataRetirada: LocalDate
+    - prazoDevolucao: LocalDate
+    - dataDevolucao: LocalDate
+    + Emprestimo(membro: Membro, exemplar: Exemplar, dataRetirada: LocalDate, prazoDevolucao: LocalDate)
+    + getMembro(): Membro
+    + getExemplar(): Exemplar
+    + getDataRetirada(): LocalDate
+    + getPrazoDevolucao(): LocalDate
+    + getDataDevolucao(): LocalDate
+    + registrarDevolucao(data: LocalDate): void
+    + calcularDiasAtraso(): long
+    + estaAtivo(): boolean
+}
+
+class Reserva {
+    - membro: Membro
+    - livro: Livro
+    - dataReserva: LocalDate
+    - ativa: boolean
+    + Reserva(membro: Membro, livro: Livro, dataReserva: LocalDate)
+    + getMembro(): Membro
+    + getLivro(): Livro
+    + getDataReserva(): LocalDate
+    + isAtiva(): boolean
+    + cancelar(): void
+}
+
+class Multa {
+    - emprestimo: Emprestimo
+    - membro: Membro
+    - valor: BigDecimal
+    - situacaoPagamento: SituacaoPagamento
+    + Multa(emprestimo: Emprestimo, valorDiario: BigDecimal, diasAtraso: long)
+    + getEmprestimo(): Emprestimo
+    + getMembro(): Membro
+    + getValor(): BigDecimal
+    + getSituacaoPagamento(): SituacaoPagamento
+    + calcularValor(diasAtraso: long, valorDiario: BigDecimal): BigDecimal
+    + registrarPagamento(): void
+}
+
+' SERVICO
+
+class BibliotecaService {
+    - membros: List<Membro>
+    - livros: List<Livro>
+    - exemplares: List<Exemplar>
+    - emprestimos: List<Emprestimo>
+    - reservas: List<Reserva>
+    - multas: List<Multa>
+    - limiteEmprestimos: int = 3
+    - valorDiarioMulta: BigDecimal
+    + BibliotecaService(valorDiarioMulta: BigDecimal)
+    + cadastrarMembro(membro: Membro): void
+    + cadastrarLivro(livro: Livro): void
+    + cadastrarExemplar(livro: Livro, exemplar: Exemplar): void
+    + consultarAcervo(): List<Livro>
+    + contarEmprestimosAtivos(membro: Membro): int
+    - validarCadastro(membro: Membro): void
+    - validarLimiteEmprestimos(membro: Membro): void
+    - validarDisponibilidade(exemplar: Exemplar): void
+    + solicitarEmprestimo(membro: Membro, exemplar: Exemplar): Emprestimo
+    + registrarDevolucao(emprestimo: Emprestimo): void
+    + solicitarReserva(membro: Membro, livro: Livro): Reserva
+    + registrarPagamentoMulta(multa: Multa): void
+}
+
+' EXCECAO
+
+class RegraNegocioException {
+    + RegraNegocioException(mensagem: String)
+}
+
+' ENUMERACOES
+
+enum TipoMembro {
+    ALUNO
+    PROFESSOR
+    FUNCIONARIO
+}
+
+enum EstadoConservacao {
+    ADEQUADO
+    DANIFICADO
+}
+
+enum SituacaoPagamento {
+    PENDENTE
+    PAGO
+}
+
+' HERANCA
+
+Usuario <|-- Membro
+Usuario <|-- Bibliotecario
+RuntimeException <|-- RegraNegocioException
+
+' RELACIONAMENTOS
+
+Livro "1" -- "0..*" Exemplar
+Membro "1" -- "0..*" Emprestimo
+Exemplar "1" -- "0..*" Emprestimo
+Membro "1" -- "0..*" Reserva
+Livro "1" -- "0..*" Reserva
+Emprestimo "1" -- "0..1" Multa
+Membro "1" -- "0..*" Multa
+
+Membro --> TipoMembro
+Exemplar --> EstadoConservacao
+Multa --> SituacaoPagamento
+
+' DEPENDENCIAS DO SERVICO
+
+BibliotecaService ..> Membro
+BibliotecaService ..> Livro
+BibliotecaService ..> Exemplar
+BibliotecaService ..> Emprestimo
+BibliotecaService ..> Reserva
+BibliotecaService ..> Multa
+BibliotecaService ..> RegraNegocioException
+
+@enduml

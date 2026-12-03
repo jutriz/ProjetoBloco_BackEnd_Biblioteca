@@ -1,0 +1,25 @@
+@startuml
+title Diagrama de Comunicacao - Registrar Devolucao
+
+object "bibliotecario:Bibliotecario" as Bibliotecario
+object "service:BibliotecaService" as Service
+object "emprestimo:Emprestimo" as Emprestimo
+object "exemplar:Exemplar" as Exemplar
+object "multa:Multa" as Multa
+
+Bibliotecario --> Service : 1. registrarDevolucao(emprestimo)
+
+Service --> Emprestimo : 1.1 estaAtivo()\n1.2 registrarDevolucao(dataAtual)\n1.3 calcularDiasAtraso()
+
+Service --> Exemplar : 1.4 atualizarDisponibilidade(true)
+
+Service --> Multa : 1.5 [diasAtraso > 0] criar Multa(emprestimo, valorDiario, diasAtraso)
+
+note right of Service
+  Mensagens internas:
+  1. verificar se o emprestimo esta ativo
+  2. verificar se existem dias de atraso
+  3. [se houver atraso] adicionar multa a colecao
+end note
+
+@enduml

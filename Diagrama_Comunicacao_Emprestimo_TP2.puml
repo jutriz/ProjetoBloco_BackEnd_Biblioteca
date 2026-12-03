@@ -1,0 +1,24 @@
+@startuml
+title Diagrama de Comunicacao - Solicitar Emprestimo
+
+object "membro:Membro" as Membro
+object "service:BibliotecaService" as Service
+object "exemplar:Exemplar" as Exemplar
+object "emprestimo:Emprestimo" as Emprestimo
+
+Membro --> Service : 1. solicitarEmprestimo(membro, exemplar)
+
+Service --> Exemplar : 1.4.1 verificarDisponibilidade()\n1.6 atualizarDisponibilidade(false)
+
+Service --> Emprestimo : 1.5 criar Emprestimo(membro, exemplar, dataRetirada, prazoDevolucao)
+
+note right of Service
+  Mensagens internas:
+  1.1 validarCadastro(membro)
+  1.2 contarEmprestimosAtivos(membro)
+  1.3 validarLimiteEmprestimos(membro)
+  1.4 validarDisponibilidade(exemplar)
+  1.7 emprestimos.add(emprestimo)
+end note
+
+@enduml

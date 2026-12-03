@@ -1,0 +1,47 @@
+@startuml
+title Diagrama de Sequencia - Solicitar Emprestimo
+
+actor Membro
+participant BibliotecaService
+participant Exemplar
+participant Emprestimo
+
+Membro -> BibliotecaService: solicitarEmprestimo(membro, exemplar)
+
+activate BibliotecaService
+
+BibliotecaService -> BibliotecaService: validarCadastro(membro)
+
+alt Cadastro invalido
+    BibliotecaService --> Membro: RegraNegocioException
+else Cadastro valido
+
+    BibliotecaService -> BibliotecaService: contarEmprestimosAtivos(membro)
+    BibliotecaService -> BibliotecaService: validarLimiteEmprestimos(membro)
+
+    alt Limite de emprestimos atingido
+        BibliotecaService --> Membro: RegraNegocioException
+    else Limite permitido
+
+        BibliotecaService -> BibliotecaService: validarDisponibilidade(exemplar)
+        BibliotecaService -> Exemplar: verificarDisponibilidade()
+        Exemplar --> BibliotecaService: resultado da verificacao
+
+        alt Exemplar indisponivel ou danificado
+            BibliotecaService --> Membro: RegraNegocioException
+        else Exemplar disponivel e adequado
+
+            create Emprestimo
+            BibliotecaService -> Emprestimo: Emprestimo(membro, exemplar, dataRetirada, prazoDevolucao)
+
+            BibliotecaService -> Exemplar: atualizarDisponibilidade(false)
+            BibliotecaService -> BibliotecaService: emprestimos.add(emprestimo)
+
+            BibliotecaService --> Membro: emprestimo registrado
+        end
+    end
+end
+
+deactivate BibliotecaService
+
+@enduml

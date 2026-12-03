@@ -1,0 +1,39 @@
+@startuml
+title Diagrama de Sequencia - Registrar Devolucao
+
+actor Bibliotecario
+participant BibliotecaService
+participant Emprestimo
+participant Exemplar
+participant Multa
+
+Bibliotecario -> BibliotecaService: registrarDevolucao(emprestimo)
+
+activate BibliotecaService
+
+BibliotecaService -> Emprestimo: estaAtivo()
+Emprestimo --> BibliotecaService: resultado
+
+alt Emprestimo ja encerrado
+    BibliotecaService --> Bibliotecario: RegraNegocioException
+else Emprestimo ativo
+
+    BibliotecaService -> Emprestimo: registrarDevolucao(dataAtual)
+    BibliotecaService -> Emprestimo: calcularDiasAtraso()
+    Emprestimo --> BibliotecaService: diasAtraso
+
+    BibliotecaService -> Exemplar: atualizarDisponibilidade(true)
+
+    alt Existe atraso
+        create Multa
+        BibliotecaService -> Multa: Multa(emprestimo, valorDiario, diasAtraso)
+        BibliotecaService -> BibliotecaService: multas.add(multa)
+        BibliotecaService --> Bibliotecario: devolucao registrada e multa gerada
+    else Sem atraso
+        BibliotecaService --> Bibliotecario: devolucao registrada sem multa
+    end
+end
+
+deactivate BibliotecaService
+
+@enduml

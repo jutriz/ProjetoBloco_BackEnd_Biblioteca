@@ -1,0 +1,53 @@
+Relatório de Rastreabilidade TP2
+
+Projeto: Sistema de Biblioteca Universitária
+
+1. Objetivo
+
+Este relatório apresenta como os diagramas desenvolvidos para o projeto foram transformados em código Java. Também descreve as principais funções implementadas e os testes realizados.
+
+2. Relação entre os diagramas e o código
+
+As classes representadas no diagrama foram criadas no projeto Java. A classe Usuario guarda as informações comuns dos usuários. Membro representa os alunos, professores e funcionários, enquanto Bibliotecario representa o responsável pelo gerenciamento do sistema.
+
+A classe Livro armazena as informações dos livros, e Exemplar controla a disponibilidade e o estado de conservação de cada unidade. Emprestimo registra as retiradas e devoluções, Reserva controla as reservas e Multa calcula e registra os valores devidos por atrasos.
+
+A classe BibliotecaService reúne as principais operações do sistema, como empréstimos, devoluções, reservas e pagamentos de multas.
+
+3. Funcionamento dos cenários
+
+Foram desenvolvidos três cenários principais.
+
+No empréstimo de livros, o sistema verifica se o membro pode realizar um empréstimo, se existe um exemplar disponível e se o limite de empréstimos não foi atingido. Quando todas as condições são atendidas, o empréstimo é registrado.
+
+Na devolução, o sistema registra a entrega do exemplar e atualiza sua disponibilidade. Caso exista atraso, uma multa é calculada automaticamente.
+
+Na reserva, quando não existe exemplar disponível, o membro pode solicitar uma reserva, que fica registrada no sistema.
+
+Esses cenários foram representados nos diagramas de sequência e de comunicação e posteriormente implementados em Java.
+
+4. Recursos utilizados
+
+Durante o desenvolvimento foram aplicados conceitos de programação orientada a objetos, como encapsulamento, herança e polimorfismo.
+
+Também foram utilizadas listas para armazenar livros, exemplares, empréstimos, reservas e multas. O tratamento de erros foi implementado para impedir operações que não respeitam as regras da biblioteca.
+
+5. Diferenças entre os diagramas e o código
+
+Durante os testes, foram realizadas algumas adaptações na implementação.
+
+Foram adicionadas versões de alguns métodos que permitem informar datas manualmente, facilitando os testes de empréstimos e devoluções com atraso.
+
+Também foi criado um método para consultar as multas registradas e a classe Main.java, utilizada para executar o sistema e demonstrar seu funcionamento.
+
+6. Testes realizados
+
+O sistema foi compilado e executado com sucesso. Foram testados o cadastro de membros e bibliotecários, a verificação de permissões, os empréstimos, as devoluções, o bloqueio de exemplares danificados ou indisponíveis, o limite de empréstimos, as reservas, a geração automática de multas e o pagamento de multas.
+
+No teste de multa, o sistema identificou três dias de atraso, gerou uma multa de R$ 6,00 e registrou o pagamento corretamente.
+
+7. Conclusão
+
+O projeto foi desenvolvido com base na estrutura planejada nos diagramas. As principais funções do sistema de biblioteca foram implementadas e testadas, incluindo empréstimos, devoluções, reservas e multas.
+
+Os testes demonstraram que as funcionalidades desenvolvidas estão funcionando corretamente e que os conceitos de programação orientada a objetos foram aplicados no projeto.
